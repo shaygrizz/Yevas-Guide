@@ -1,0 +1,25 @@
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('spring27'+k))??d}catch{return d}},set=(k,v)=>{try{localStorage.setItem('spring27'+k,JSON.stringify(v))}catch{}}
+const rail='https://smart-ex.jp/en/',safety='https://www.japan.travel/en/plan/hotline/',suica='https://www.jreast.co.jp/en/multi/welcomesuica/welcomesuica.html'
+const box=(n,t,o=false)=>'<details '+(o?'open':'')+'><summary>'+n+'</summary><p>'+t+'</p></details>'
+function trains(){
+ return '<div class="eyebrow">At the station</div><h2>Train routes and transfers</h2><p>Check the line colour, direction and platform. Transfers are in each day’s plan.</p>'+
+ box('Haneda → Ueno','Take the monorail to Hamamatsucho. Tap out, follow JR signs and tap back in. Ride the Yamanote Line towards Tokyo to Ueno. For SHIZUKU, take the Shinobazu Exit. '+link('Monorail guide',sources[1][1]),true)+
+ box('Your tap card','Grab a Welcome Suica at Haneda. Already got Suica in Apple Wallet? You’re all set! '+link('Where to get one',suica))+
+ box('Tokyo → Kyoto · 29 March','Take the Yamanote Line to Tokyo. Follow the blue Tokaido Shinkansen signs and allow 40 minutes to change. Book a Nozomi stopping at Kyoto. Try seat E in an ordinary car for a peek at Fuji! '+link('Book on SmartEX',rail))+
+ box('Your ticket and suitcase','Add up all three sides, including wheels and handles. Over 160 cm and up to 250 cm? Reserve oversized baggage space. Max 30 kg per bag. At the transfer gate, scan your SmartEX QR and tap your JR arrival card. Linked the booking to that card? Just tap it. Take the seat slip. '+link('Baggage rules',sources[7][1]))+
+ box('Kyoto → Namba · 3 April','Take the JR Kyoto Line Special Rapid to Osaka. Follow signs to Umeda and ride the red Midosuji Line towards Nakamozu to Namba. Exit 13 for First Cabin.')+
+ box('Namba ⇄ Nara · 5 April','From Osaka-Namba, take a Kintetsu Rapid Express or Express to Kintetsu-Nara. Same line back. The Limited Express costs extra. '+link('Check departures',sources[17][1]))+
+ box('Namba → Shinagawa · 6 April','Take the red Midosuji Line to Shin-Osaka, then a Tokyo-bound Nozomi. Hop off at Shinagawa, one stop before Tokyo. '+link('Reserve a seat',rail))+
+ box('Shinagawa → Haneda · 7 April','At Keikyu KK01, look for Haneda Airport. Check your terminal first. Terminal 3 and Terminals 1 & 2 are separate stops. '+link('Terminal guide',sources[0][1]))+
+ box('Maps and timetables',sources.map(x=>link(...x)).join('<br>'))
+}
+const costs=[['Meals per day × 14',4200,14],['Tokyo → Kyoto',15000,1],['Shin-Osaka → Shinagawa',16000,1],['Airport trains, local rides and Nara',14500,1],['Temples, museums and views',9500,1],['Miyako Odori',5000,1],['Mobile data',3000,1],['Just in case',20000,1]]
+function budget(){return '<div class="eyebrow">14 days in Japan</div><h2>Your spending plan</h2><div class="note"><small>Estimated total including accommodation</small><div class="total" id="sum"></div><span id="yen"></span></div><p>A little extra for spontaneous plans! Edit any amount. Changes stay on this device.</p><button class="pill" onclick="tab(4)">Edit 13 nights · '+eu(housing())+' ›</button>'+[...costs,['Yen per euro',170]].map(([n,v],i)=>'<label class="cost">'+n+' (¥)<input type="number" min="0" value="'+Math.max(0,+get("jp"+i,v))+'" oninput="calc()"></label>').join('')+'<p class="muted">Sample exchange rate. Check the current rate before changing money.</p><button class="pill" onclick="resetCosts()">Reset yen amounts</button>'}
+function calc(){
+ const a=[...panel.querySelectorAll('input')].map((x,i)=>{let n=Math.max(0,+x.value);if(x.value)set('jp'+i,n);return n})
+ const rate=a.pop(),y=a.reduce((s,v,i)=>s+v*costs[i][2],0)
+ $('#sum').textContent=rate?eu(housing()+y/rate):'Enter a positive rate'
+ $('#yen').textContent=eu(housing())+' for stays + ¥'+y.toLocaleString('en-GB')
+}
+function resetCosts(){for(let i=0;i<=costs.length;i++)set('jp'+i,null);tab(2)}
+function check(){return '<div class="eyebrow">Travel essentials</div><h2>Emergency contacts</h2><p>Lost? Show station staff your next stop on the map. It’s okay to skip a stop.</p><div class="note">Police <a href="tel:110">110</a> · Ambulance or fire <a href="tel:119">119</a><br>Japan Visitor Hotline · English, 24/7<br><a href="tel:+815038162787">050-3816-2787</a> · '+link('Help in Japan',safety)+'</div><h3>Travel checklist</h3>'+['Carry your passport. Save insurance details offline.','Screenshot your hotel addresses and check-in times.','Activate your eSIM. Download offline maps and Japanese translations.','Top up your Suica and keep some cash for small shops.','Save both bullet train bookings and check your luggage space.','Check your Miyako Odori ticket for 1 April if you’re going.','Charge your phone. Pack a power bank, a light layer and an umbrella.','Check your Haneda terminal and boarding time on 6 April.'].map((v,i)=>'<label class="cost"><input style="width:20px;flex:none;height:20px" type="checkbox" '+(get('list'+i,false)?'checked':'')+' onchange="set(\'list'+i+'\',this.checked)"><span style="flex:1">'+v+'</span></label>').join('')+'<p>Send me a photo of your favourite spot!</p>'}

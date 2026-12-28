@@ -1,0 +1,94 @@
+body:root,html body{--red:#a73561;--line:#eedde1;color:#392f39;background:#fffaf9}
+body header,body .pill,body .tool{background:#fffafb}
+body header strong{font-style:italic;color:#783450}
+body header svg{fill:#cf628c}
+body #motion{color:#8c3456;font-size:13px}
+body .hero{background:linear-gradient(0deg,#45142fdf,transparent 80%),linear-gradient(120deg,#f789ab49,#ffeed211),url(fuji.jpg) center 45%/cover}
+body #map{background:radial-gradient(ellipse at 70% 12%,#e8edf6,#c9e1ea)}
+body .date,body .note,body .strip .on:hover{background:#f9e6ec;color:#77354c}
+body .play{box-shadow:0 3px 12px #98264933}
+body .day{border-color:#ecdde2}
+.quick{display:flex;background:#ffeef2;padding:8px 12px;gap:3px}
+.quick button{flex:1;color:#843452;font-weight:600;font-size:14px;height:35px;border-radius:25px}
+.quick button:hover,.staylink:hover{background:#ffe0e9}
+.staylink{padding:9px 13px;border-radius:12px;background:#fae8ee;color:#882e53;font-size:14px;font-weight:600}
+.meter{padding:20px;background:linear-gradient(120deg,#ffe1ea,#faedf6);border-radius:20px;color:#74253e}
+.meter .total{margin:8px 0}.meter.over{background:#ffe6ce;color:#903209}
+progress{width:100%;accent-color:var(--red);height:13px}
+.hotel{border-top:1px solid #ecdde2;padding:18px 0 4px;line-height:1.52;font-size:14px}.hotel h2{font-size:25px}.hotel small{color:#9c3656}
+.links{display:flex;gap:12px;flex-wrap:wrap}.links a{font-weight:600}.seal,.souvenir{color:#a23e5d;font:18px Georgia;letter-spacing:3px}.seal{border:2px solid;border-radius:9px;padding:9px 13px;margin:4px 4px 25px;transform:rotate(-5deg)}.seal:hover{background:#ffe4ed}
+dialog{width:min(340px,90vw);border:none;border-radius:20px;text-align:center;padding:30px;background:#fff7f7;color:#7d3154}dialog::backdrop{background:#35233372;backdrop-filter:blur(4px)}
+.petals{pointer-events:none;position:fixed;inset:0;overflow:hidden;z-index:4}.petals i{position:absolute;top:-15px;width:9px;height:14px;border-radius:80% 5% 80% 10%;background:linear-gradient(#f8d3e0,#dd7c9b);opacity:.68;animation:float linear infinite}
+@keyframes float{0%{transform:translate(0,-5vh) rotate(20deg)}50%{transform:translate(-55px,51vh) rotate(210deg)}100%{transform:translate(30px,110vh) rotate(570deg)}}
+.still .petals,.info .petals{display:none}
+@media(max-width:900px){body header strong{font-size:18px}body nav{gap:9px}body nav button{font-size:13px}body #motion{font-size:11px}}
+@media(max-width:730px){body header .row{justify-content:flex-start}body #motion{position:absolute;right:8px;top:8px;padding:7px}body nav{gap:1px}body nav button{font-size:clamp(11px,3.25vw,14px)}.quick{padding:4px}.quick button{font-size:13px}body .caption{max-width:95%;font-size:10px}body .caption b{font-size:11px}body .bar button{padding:7px 10px}.petals i:nth-child(2n){display:none}}
+@media print{.petals{display:none}}
+
+/* Fuji watercolour stays in the panel while the itinerary scrolls. */
+@media screen {
+  #panel {
+    --line: #77436133;
+    --red: #942347;
+    background-color: #fcf2ef;
+    background-image:
+      linear-gradient(90deg, #fffaf683, #fffaf64d 68%, #fffaf616),
+      linear-gradient(180deg, #fffaf610 20%, #fffaf633 56%, #fffaf623 77%, #fffaf609),
+      url("fuji-watercolour.jpg");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-attachment: scroll;
+    color: #302635;
+    scrollbar-color: #9d557990 transparent;
+    scrollbar-width: thin;
+  }
+  #panel :is(.muted,.day em,.pad small) {color:#564658}
+  #panel :is(.hotel,details,.cost,.day,.step) {border-color:var(--line)}
+  #panel :is(.date,.note,.staylink,.quick) {background-color:#fbe2e9b8;color:#702743}
+  #panel .meter {background:linear-gradient(120deg,#ffdce6d9,#fff5fa99)}
+  #panel .meter.over {background:#ffe6cec9}
+  #panel .pill:not(.on),#panel input:not([type=checkbox]) {background:#fffaf8cc}
+  #panel .day:hover,#panel summary:hover {background-color:#ffffff63}
+  #panel :is(.step p,.hotel p,.muted,.day em) {text-shadow:0 1px 2px #fffaf8b3}
+  #panel .day b,#panel h2 {color:#332434}
+}
+@media (prefers-reduced-transparency: reduce) {
+  #panel :is(.note,.date,.staylink,.quick) {background-color:#fbe7ed}
+}
+
+@media screen {
+  body header {
+    position:relative;
+    isolation:isolate;
+    background:linear-gradient(105deg,#f8dce5,#fff4eb 36%,#fff6ef 63%,#eee5f9);
+    border-color:#c5869b66;
+    text-shadow:0 1px 3px #fff8f4;
+  }
+  body header::before,body header::after {
+    content:"";
+    position:absolute;
+    z-index:-1;
+    inset:0 auto 0 0;
+    width:min(46%,660px);
+    background:url("fuji-watercolour.jpg") left 6% / 100% auto no-repeat;
+    mask-image:linear-gradient(to right,#000 0%,#0008 38%,transparent);
+    mix-blend-mode:multiply;
+    opacity:.72;
+    pointer-events:none;
+  }
+  body header::after {
+    left:auto;
+    right:0;
+    transform:scaleX(-1);
+    background-position:left 1%;
+  }
+  body header strong,body header button {
+    text-shadow:0 0 5px #fffaf7,0 0 10px #fffaf7;
+  }
+  body header nav .on {color:#91234c}
+  body header #motion {background:#fffaf7cf;border-radius:24px;padding:7px 12px}
+  @media (max-width:730px){
+    body header::before,body header::after {width:58%;opacity:.48}
+    body header #motion {padding:6px 9px}
+  }
+}

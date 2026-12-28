@@ -1,0 +1,36 @@
+#view .bar{align-items:center;gap:6px;pointer-events:none}
+#view .bar button{pointer-events:auto;white-space:nowrap;font:600 13px system-ui;padding:10px 14px}
+#view #tour{margin-left:auto}
+#view .caption{bottom:30px;max-width:calc(100% - 96px)}
+#map .spot{position:absolute;left:0;top:0;transform:translate(-50%,-50%);border:2px solid white;box-shadow:0 2px 7px #11243355;background:#ad3056;color:white;min-width:32px;height:32px;border-radius:30px;padding:0 6px;font:700 14px system-ui;white-space:nowrap}
+#map .city{color:#192b33;background:white;padding:0 12px}
+#map .selected,#map .spot:hover,#map .spot:focus-visible{outline:3px solid #243446;z-index:4}
+#map .selected{background:#243446}
+#map .poi{height:21px;min-width:21px}
+#map .poi:hover:after,#map .poi:focus-visible:after{content:attr(aria-label);position:absolute;bottom:27px;left:50%;transform:translateX(-50%);background:white;color:#253342;padding:5px 10px;border-radius:10px;font-size:12px}
+#filters{position:absolute;z-index:2;top:68px;left:18px;right:18px;pointer-events:none}
+#filters div{display:flex;gap:6px;overflow:auto;scrollbar-width:thin;padding:3px;pointer-events:auto;width:max-content;max-width:100%}
+#filters button{background:white;border-radius:22px;white-space:nowrap;font:600 13px system-ui;padding:6px 12px;box-shadow:0 1px 5px #13223830}
+#filters button[aria-pressed=true]{background:#12715f;color:white}
+#filters div:last-child button[aria-pressed=true]{background:#243446}
+#filters button[style]:before{content:'';display:inline-block;border-radius:50%;height:9px;width:9px;background:var(--dot);margin-right:5px}
+#map .maplibregl-ctrl-group{border-radius:12px;overflow:hidden}
+#map .maplibregl-marker:has(button:hover){z-index:5}
+@media(max-width:730px){
+ #view .bar{left:6px;right:6px;gap:3px}
+ #view .bar button{font-size:11px;padding:8px 7px}
+ #view #tour{font-size:0}
+ #view #tour:before{content:'▶';font-size:13px}
+ #view #tour.running:before{content:'Ⅱ'}
+ #filters{top:44px;left:5px;right:5px;display:block;pointer-events:none}
+ #filters[hidden]{display:none}
+ #filters div{max-width:100%;overflow:auto;scrollbar-width:none}
+ #filters button{font-size:11px;padding:5px 9px}
+ #view .caption{left:7px;bottom:30px;padding:5px 8px}
+ #view .caption b{max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #map .maplibregl-ctrl-bottom-right{bottom:0}
+}
+#map .maplibregl-ctrl-attrib{font-size:10px}
+#view .bar button:focus-visible,#filters button:focus-visible{outline:3px solid #126ca3}
+#map.loading:after{content:"Loading map…";position:absolute;bottom:82px;right:55px;background:white;color:#263542;font:600 12px system-ui;padding:6px 10px;border-radius:18px;pointer-events:none}
+#map .leader{position:absolute;top:0;left:0;height:1.5px;background:#6a3447;transform-origin:0 50%;pointer-events:none}#map .leader:before{content:"";position:absolute;left:-3px;top:-2px;width:6px;height:6px;border-radius:50%;background:#962953}

@@ -1,0 +1,113 @@
+#fold {display:none}
+@media screen and (max-width: 950px) {
+  html {-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body {--top:env(safe-area-inset-top,0px);--bottom:env(safe-area-inset-bottom,0px);--head:86px;
+    height:100vh;height:100dvh;padding:var(--top) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)}
+  body header {height:var(--head);padding:0 10px;display:block}
+  body header .row {height:42px;justify-content:flex-start}
+  body header strong {font-size:clamp(17px,5.1vw,21px)}
+  body header svg {width:26px;height:26px;margin-right:7px}
+  body header #motion {position:absolute;right:9px;top:4px;min-height:34px;font-size:12px}
+  body header nav {height:44px;display:flex;gap:0;justify-content:space-between}
+  body header nav button {font-size:clamp(11.5px,3.42vw,15px);padding:0 3px;flex:auto}
+  body main {height:calc(100% - var(--head));min-height:0;display:flex;flex-direction:column-reverse}
+  body main #panel {flex:1;min-height:0;min-width:0;overscroll-behavior:contain;scroll-padding-bottom:60px}
+  #panel .pad {padding:18px clamp(14px,4.6vw,24px) calc(28px + var(--bottom))}
+  #panel .pad .between {gap:6px;flex-wrap:wrap}
+  #panel .day {grid-template-columns:50px minmax(0,1fr) 13px;gap:10px}
+  #panel .strip {scrollbar-width:none;gap:6px;scroll-snap-type:x proximity}
+  #panel .strip button {min-width:44px;min-height:44px;scroll-snap-align:center}
+  #panel :is(.pill,.play,.staylink,.quick button,summary,.links a,.step a) {min-height:42px}
+  #panel summary {line-height:1.5;padding:9px 0}
+  #panel details {padding:3px 0}
+  #panel .step a,#panel .links a {display:inline-flex;align-items:center;font-size:14px}
+  #panel .links {gap:0 16px}
+  #panel .step {padding-left:22px;padding-bottom:15px}
+  #panel .step p {font-size:15px;margin-bottom:1px}
+  #panel .step>button {text-align:left;min-height:44px}
+  #panel .cost {gap:10px}
+  #panel input[type=checkbox] {flex-shrink:0;width:22px;height:22px}
+  #panel input:not([type=checkbox]) {font-size:16px;min-height:44px;width:98px;flex-shrink:0}
+  #panel :is(.hotel,.note,.cost,.step,.pad p) {overflow-wrap:anywhere}
+  body main #view {height:clamp(210px,35%,360px);flex:none}
+  body.info main #view {display:none}
+  body.wide main #view {display:block;height:100%;flex:1}
+  body.wide main #panel {display:none}
+  #view .bar {top:6px;left:5px;right:5px;gap:4px}
+  #view .bar button {padding:0 9px;min-height:37px;font-size:12px}
+  #view #tour {font-size:0;width:37px;padding:0}
+  #view #tour:before {content:'▶';font-size:14px}
+  #view #tour.running:before {content:'Ⅱ'}
+  #view #fold {display:block}
+  .wide #view #fold {display:none}
+  #view .caption {font-size:11px;bottom:27px;left:6px;padding:5px 8px;max-width:calc(100% - 70px)}
+  #view .caption b {font-size:12px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+  #view #filters {top:47px;left:4px;right:4px}
+  #filters div {max-width:100%;overflow:auto;scrollbar-width:none}
+  #filters button {min-height:35px;padding:5px 10px;font-size:12px}
+  .wide #view .caption {bottom:calc(30px + var(--bottom))}
+  .wide #map :is(.maplibregl-ctrl-bottom-right,.leaflet-bottom) {bottom:var(--bottom)}
+  #map .poi:before {content:'';position:absolute;inset:-7px}
+  body.folded:not(.wide) main #view {height:49px;background:#f9e7ec}
+  body.folded:not(.wide) #view :is(#map,.caption,#filters) {visibility:hidden}
+  body.folded #fold {background:#8a294c;color:white}
+  button,a,summary {touch-action:manipulation}
+  dialog {max-height:80dvh;overflow:auto}
+}
+@media screen and (max-width:950px) and (max-height:690px) {
+  body:not(.wide) #view .caption {display:none}
+}
+@media screen and (max-width:950px) and (orientation:landscape) and (max-height:540px) {
+  body {--head:48px}
+  body header {display:flex;align-items:center;gap:6px}
+  body header .row {flex:none}
+  body header strong {font-size:16px}
+  body header nav {flex:1;height:100%}
+  body header nav button {font-size:12px}
+  body header #motion {position:static;font-size:0;padding:0;min-width:34px}
+  body header #motion:before {content:'❀';font-size:18px}
+  body.still header #motion:before {opacity:.5}
+  body main {flex-direction:row}
+  body:not(.wide) main #view {height:100%;width:51%}
+  body main #panel {height:100%;padding-bottom:0}
+  body.info main #panel {height:100%}
+  body #view #fold {display:none}
+  body.folded:not(.wide) main #view {height:100%}
+  body.folded:not(.wide) #view :is(#map,.caption,#filters) {visibility:visible}
+  #view #filters button {min-height:30px}
+  #view #filters div {padding:2px}
+  #panel .pad {padding:14px 14px calc(20px + var(--bottom))}
+  @media (max-width:660px) {
+    body header strong {display:none}
+    body header svg {margin:0}
+    #view .bar button {padding:0 6px;font-size:11px}
+    #panel .quick button {font-size:12px;padding:0 3px}
+  }
+}
+@media screen and (max-width:359px) {
+  #view .bar button {padding:0 7px;font-size:11px}
+  body header {padding:0 6px}
+  body header #motion {font-size:11px;right:5px}
+}
+
+@media screen and (max-width:950px) {
+  #view {container-type:size}
+  #map .leader {z-index:-1}
+  #map .maplibregl-marker:has(.selected) {z-index:3}
+  #map .maplibregl-ctrl-attrib {font-size:9px;margin:0 2px 2px 0}
+  #map .maplibregl-ctrl-group {margin:0 6px 4px 0}
+  #view .bar button {font-weight:600}
+  @container (height < 305px) {
+    #view .caption {display:none}
+  }
+  @container (width < 300px) {
+    #map .maplibregl-ctrl-attrib {font-size:8px}
+  }
+}
+
+@media screen and (max-width:950px) {
+  html,body {max-width:var(--screen-width,100%);overflow:hidden}
+  body {max-height:var(--screen-height,100dvh)}
+  #panel {touch-action:pan-x pan-y pinch-zoom}
+  #panel input {scroll-margin-block:60px}
+}
